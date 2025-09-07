@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitchell Taylor | Enterprise Account Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: The SPA is designed as a "Career Dashboard" to immediately highlight key performance indicators (KPIs) for busy recruiters. The structure includes: 1) A Hero section for a strong first impression. 2) A KPI card section for at-a-glance achievements. 3) An interactive "Performance Deep Dive" chart to visualize quota attainment and revenue growth, making the strongest data points the centerpiece. 4) An interactive "Career Timeline" that dynamically displays job details upon user selection, encouraging exploration over passive reading. This non-linear, dashboard-style approach is chosen to be more engaging and impactful than a traditional resume format, allowing users to quickly grasp the candidate's value proposition. -->
+    <!-- Visualization & Content Choices: 
+        - Quota/Revenue Data -> Goal: Compare/Show Change -> Viz: Interactive Bar Chart -> Interaction: Buttons to toggle between datasets, tooltips on hover -> Justification: Visually powerful for showing consistent over-performance over time. Library: Chart.js.
+        - Work History -> Goal: Organize/Inform -> Presentation: Interactive Vertical Timeline -> Interaction: Clicking a company name updates a central details panel -> Justification: Organizes extensive text into a clean, explorable interface, preventing information overload. Method: HTML/CSS/JS.
+        - Core Competencies -> Goal: Inform -> Presentation: Tag-style layout -> Interaction: Simple hover effects -> Justification: Allows for quick keyword scanning by recruiters. Method: HTML/Tailwind.
+        - Key Stats (e.g., $14M portfolio) -> Goal: Inform/Impress -> Presentation: KPI Cards -> Interaction: None -> Justification: Draws immediate attention to the most compelling career highlights. Method: HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #3f3c3a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .nav-button.active {
+            background-color: #d2a970;
+            color: #ffffff;
+        }
+        .timeline-item.active .timeline-marker {
+            background-color: #d2a970;
+            transform: scale(1.25);
+        }
+         .timeline-item.active .company-name {
+            color: #d2a970;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Mitchell Taylor</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Enterprise Account Manager</p>
+            <div class="flex justify-center space-x-4 mt-4 text-sm text-gray-500">
+                <span>770-295-9448</span>
+                <span>|</span>
+                <span>mi.taylor11@gmail.com</span>
+                <span>|</span>
+                <a href="https://www.linkedin.com/in/mitchell-taylor" target="_blank" class="hover:text-[#d2a970]">LinkedIn Profile</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="summary" class="bg-white rounded-lg shadow-md p-8 mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Professional Summary</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Results-driven Enterprise Account Manager with over 10 years of experience in B2B sales and strategic account management within the tech sector. Proven track record of exceeding multi-million dollar sales quotas and driving revenue growth through a consultative sales approach. Expertise in managing complex enterprise accounts, developing strategic digital advertising campaigns, and fostering C-suite relationships. A top-performing professional passionate about delivering exceptional customer value and optimizing client advertising efforts.
+                </p>
+            </section>
+
+            <section id="kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <h3 class="text-3xl font-bold text-[#d2a970]">159%</h3>
+                    <p class="text-gray-600 mt-2">Peak Quota Attainment</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <h3 class="text-3xl font-bold text-[#d2a970]">$14M+</h3>
+                    <p class="text-gray-600 mt-2">Current Portfolio Value</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <h3 class="text-3xl font-bold text-[#d2a970]">$3.49M</h3>
+                    <p class="text-gray-600 mt-2">Generated in a Single Year</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <h3 class="text-3xl font-bold text-[#d2a970]">Top 3</h3>
+                    <p class="text-gray-600 mt-2">Sales Executive Ranking</p>
+                </div>
+            </section>
+
+            <section id="performance-deep-dive" class="bg-white rounded-lg shadow-md p-8 mb-12">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">Performance Deep Dive</h2>
+                <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">This chart visualizes my track record of exceeding sales targets. Use the buttons to explore my performance against quota or the significant revenue I've generated in key roles. Hover over any bar for precise figures.</p>
+                <div class="flex justify-center space-x-4 mb-6">
+                    <button id="show-quota" class="nav-button active px-4 py-2 rounded-md font-medium transition-colors duration-300">Quota Performance</button>
+                    <button id="show-revenue" class="nav-button px-4 py-2 rounded-md font-medium transition-colors duration-300">Revenue Generation ($M)</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </section>
+            
+            <section id="career-timeline" class="mb-12">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-2">Interactive Career Timeline</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Explore my professional journey and key accomplishments. Click on any company to see the detailed impact I made during my time there.</p>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="w-full md:w-1/3">
+                        <div id="timeline-nav" class="relative pl-6 border-l-2 border-gray-200">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-2/3">
+                        <div id="experience-details" class="bg-white rounded-lg shadow-md p-8 min-h-[300px]">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <section id="competencies" class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Core Competencies</h2>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Account Management</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Sales & Business Development</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">SaaS</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Digital Media & Advertising</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Quota Attainment</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Revenue Growth</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Relationship Building</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Negotiation</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Team Leadership</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">CRM (Salesforce)</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Strategic Planning</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Consultative Sales</span>
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">Data-driven Solutions</span>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 py-6 border-t border-gray-200">
+            <p class="text-gray-500 text-sm">&copy; 2025 Mitchell Taylor. Interactive resume designed to showcase professional achievements.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const experienceData = {
+            adobe: {
+                company: "Adobe",
+                title: "Corporate Account Manager",
+                date: "Jan 2024 - Present",
+                details: [
+                    "Manages a $14M+ enterprise account portfolio, driving strategic partnerships and account expansion.",
+                    "Spearheaded a $2M increase in overall account value within the first year through targeted upsell and cross-sell initiatives.",
+                    "Achieved 112% of retained customer bookings for FY24."
+                ]
+            },
+            docusign: {
+                company: "DocuSign",
+                title: "Enterprise Account Executive, GEO",
+                date: "Feb 2023 - Jan 2024",
+                details: [
+                    "Exceeded annual sales quota, achieving 102% of the target.",
+                    "Generated over $1M in new revenue growth by managing key accounts and executing data-driven sales strategies.",
+                    "Drove a 20% increase in sales targets by collaborating closely with customers to understand and solve their needs."
+                ]
+            },
+            cisco: {
+                company: "Cisco",
+                title: "Strategic Client Director",
+                date: "Sept 2021 - May 2022",
+                details: [
+                    "Managed a portfolio of strategic accounts, exceeding sales targets by 20% and driving significant revenue growth.",
+                    "Built and maintained C-level relationships to identify and secure opportunities for expansion and upselling.",
+                    "Coordinated cross-functional teams to ensure high customer satisfaction and efficient resolution of complex issues."
+                ]
+            },
+            twilio: {
+                company: "Twilio Inc.",
+                title: "Mid-Market Account Executive",
+                date: "Jan 2019 - Sept 2021",
+                details: [
+                    "Ranked as a top 10% performer in 2020 by consistently exceeding sales targets.",
+                    "Achieved 110% of quota in 2020 and 100% in 2021 through meticulous CRM management and accurate sales forecasting.",
+                    "Consulted with clients to develop innovative, SaaS-based communication applications on the Twilio platform."
+                ]
+            },
+            cvent: {
+                company: "Cvent",
+                title: "Enterprise Account Executive / Regional Manager",
+                date: "Oct 2015 - Jan 2019",
+                details: [
+                    "Generated $3.49M on a $2.2M quota (159%) in 2016 and $2.6M on a $2.2M quota (119%) in 2017.",
+                    "Ranked among the top 3 sales executives and won the prestigious President's Club award in 2016.",
+                    "Led a team to win the Q1 and Q4 \"Quota Crusher Awards\" for outstanding performance as Regional Manager.",
+                    "Developed a statistical model to monitor and optimize KPIs, including lead conversion rate and close ratio."
+                ]
+            }
+        };
+
+        const chartData = {
+            quota: {
+                labels: ['Cvent 2016', 'Cvent 2017', 'Twilio 2020', 'Twilio 2021', 'DocuSign 2023', 'Adobe FY24'],
+                datasets: [{
+                    label: 'Quota Attainment (%)',
+                    data: [159, 119, 110, 100, 102, 112],
+                    backgroundColor: 'rgba(210, 169, 112, 0.6)',
+                    borderColor: 'rgba(210, 169, 112, 1)',
+                    borderWidth: 1
+                }]
+            },
+            revenue: {
+                labels: ['Cvent 2016', 'Cvent 2017', 'DocuSign 2023', 'Adobe 2024'],
+                datasets: [{
+                    label: 'Revenue / Value Generated ($M)',
+                    data: [3.49, 2.6, 1, 2],
+                    backgroundColor: 'rgba(63, 60, 58, 0.6)',
+                    borderColor: 'rgba(63, 60, 58, 1)',
+                    borderWidth: 1
+                }]
+            }
+        };
+        
+        let performanceChart;
+
+        function updateChart(dataType) {
+            const data = chartData[dataType];
+            if (performanceChart) {
+                performanceChart.data.labels = data.labels;
+                performanceChart.data.datasets = data.datasets;
+                performanceChart.update();
+            }
+        }
+
+        function displayExperience(key) {
+            const experience = experienceData[key];
+            const detailsContainer = document.getElementById('experience-details');
+            
+            let detailsHtml = `
+                <h3 class="text-2xl font-bold text-gray-800">${experience.company}</h3>
+                <p class="text-md text-gray-600 font-medium mt-1">${experience.title}</p>
+                <p class="text-sm text-gray-500 mb-4">${experience.date}</p>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    ${experience.details.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+            `;
+            detailsContainer.innerHTML = detailsHtml;
+
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.timeline-item[data-key="${key}"]`).classList.add('active');
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(ctx, {
+                type: 'bar',
+                data: chartData.quota,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                       if (context.dataset.label.includes('%')) {
+                                           label += context.parsed.y + '%';
+                                       } else {
+                                           label += '$' + context.parsed.y + 'M';
+                                       }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const timelineNav = document.getElementById('timeline-nav');
+            Object.keys(experienceData).forEach(key => {
+                const experience = experienceData[key];
+                const item = document.createElement('div');
+                item.className = 'timeline-item mb-8 cursor-pointer relative';
+                item.dataset.key = key;
+                item.innerHTML = `
+                    <div class="timeline-marker absolute -left-[33px] top-1 h-4 w-4 rounded-full bg-gray-200 transition-all duration-300"></div>
+                    <p class="company-name font-semibold text-lg text-gray-700 transition-colors duration-300">${experience.company}</p>
+                    <p class="text-sm text-gray-500">${experience.date}</p>
+                `;
+                item.addEventListener('click', () => displayExperience(key));
+                timelineNav.appendChild(item);
+            });
+            
+            displayExperience('adobe');
+            
+            const showQuotaBtn = document.getElementById('show-quota');
+            const showRevenueBtn = document.getElementById('show-revenue');
+            
+            showQuotaBtn.addEventListener('click', () => {
+                updateChart('quota');
+                performanceChart.options.scales.y.ticks.callback = function(value) { return value + '%'; };
+                performanceChart.update();
+                showQuotaBtn.classList.add('active');
+                showRevenueBtn.classList.remove('active');
+            });
+
+            showRevenueBtn.addEventListener('click', () => {
+                updateChart('revenue');
+                performanceChart.options.scales.y.ticks.callback = function(value) { return '$' + value + 'M'; };
+                performanceChart.update();
+                showRevenueBtn.classList.add('active');
+                showQuotaBtn.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
